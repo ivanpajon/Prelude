@@ -10,18 +10,6 @@ allowBuilds:
   "@swc/core": true
   esbuild: true
 
-audit:
-  # braces <=3.0.3 has no patched release (GHSA-vfj7-8cjw-p6xm: a stack overflow from deeply
-  # nested brace patterns). Only build and development tools reach it, through micromatch: today
-  # fast-glob (in the shadcn CLI). These paths can change with lockfile updates; run `pnpm why -r braces` to see them. When no
-  # production dependency reaches it, `pnpm audit --prod` stops reporting it, but `pnpm audit`
-  # still does. The glob patterns these tools use come from this repository, not from requests,
-  # and the production image ships only the Next.js standalone output, which does not include
-  # braces.
-  # Remove this entry when a patched release ships.
-  ignore:
-    - GHSA-vfj7-8cjw-p6xm
-
 engineStrict: true
 
 permissions:

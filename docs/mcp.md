@@ -59,7 +59,7 @@ The managed development command starts Next.js and the pinned **MCP Inspector** 
 Enable the connection switch, open **Tools**, and execute a query or mutation.
 
 <!-- demo:start -->
-With the demo, the command also builds the task widget first and watches its sources, and **Open Inspector** on `/playground` opens the same page. For `listTasks`, the pinned Inspector renders `status` as a JSON editor: enter `"all"`, `"active"`, or `"completed"`, including the quotes. To preview the widget, open **Apps**, select **List tasks** (`listTasks`), fill `status`, and choose **Open App**. Reopen the preview after a widget rebuild to load its new HTML.
+With the demo, the command also builds the task widget first and watches its sources, and **Open Inspector** on `/playground` opens the same page. For `listTasks`, choose `all`, `active`, or `completed` in the `status` list. To preview the widget, open **Apps**, select **List tasks** (`listTasks`), fill `status`, and choose **Open App**. Reopen the preview after a widget rebuild to load its new HTML.
 <!-- demo:end -->
 
 Inspector authentication remains enabled and its credentials stay inside the Inspector; the iframe URL contains no token and does not automatically connect. These local credentials do not add authentication to the application's public MCP endpoint. Stop the managed processes with Ctrl+C. All three development ports must be free and distinct; select different values before restarting if another process is using one.
