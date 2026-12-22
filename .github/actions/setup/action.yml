@@ -14,7 +14,7 @@ runs:
   steps:
     # Reads the pnpm version from packageManager in package.json.
     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
         node-version-file: .node-version
         cache: pnpm
@@ -43,12 +43,12 @@ runs:
       shell: bash
     # The runner image ships an older Compose plugin; docs/docker.md lists the minimum.
     - if: inputs.compose == 'true'
-      name: Install Docker Compose 5.6.0
+      name: Install Docker Compose 5.8.1
       run: |
         mkdir -p ~/.docker/cli-plugins
         curl -fsSL --retry 3 -o ~/.docker/cli-plugins/docker-compose \
-          https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64
-        echo "40343e21ca777173e69cff5dbafeb37c6f81f3b0d57d9e597f036e95eb63e76a  $HOME/.docker/cli-plugins/docker-compose" | sha256sum --check
+          https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64
+        echo "cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359  $HOME/.docker/cli-plugins/docker-compose" | sha256sum --check
         chmod +x ~/.docker/cli-plugins/docker-compose
         docker compose version
       shell: bash

@@ -108,9 +108,8 @@ export async function exerciseTaskApp({
   await inspector.getByText("Apps", { exact: true }).click();
   await inspector.getByRole("button", { name: /^List tasks/ }).click();
   const app = inspector.getByTestId("apps-form");
-  const status = app.getByRole("textbox", { name: /^status/ });
-  await status.press("ControlOrMeta+A");
-  await status.pressSequentially('"all"');
+  await app.getByRole("textbox", { name: /^status/ }).click();
+  await inspector.getByRole("option", { name: "all", exact: true }).click();
   await app.getByTestId("open-app").click();
   await expect(app).toHaveAttribute("data-app-status", "ready");
   const sandboxFrame = app.locator("iframe");

@@ -570,7 +570,7 @@ describe("body limits", () => {
 
   it("accepts deeply nested extra keys within the limit without a stack overflow", async () => {
     const target = context(createNoteStore([]));
-    // About 60 KB. A schema with a morph would deep-clone it and overflow the stack.
+    // About 60 KB. Deep-cloning it for the schema's morph would overflow the stack.
     const deep = `{"text":" Deep ","z":${"[".repeat(30_000)}1${"]".repeat(30_000)}}`;
     const post = (url: string, body: string) =>
       new Request(url, { method: "POST", headers: { "Content-Type": "application/json" }, body });
