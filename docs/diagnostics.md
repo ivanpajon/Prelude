@@ -32,7 +32,7 @@ Both scripts pass `--no-score`. In the pinned release this disables the remote s
 
 The configuration also disables the default Socket.dev dependency checks with `supplyChain.enabled: false`. The configured workflow analyzes local source without those external requests. It does not register a hosted service or require account credentials. Human-readable diagnostic dumps use the tool's temporary output location; JSON is sent to stdout.
 
-React Doctor runs its own analysis engine, which includes oxlint and `eslint-plugin-react-hooks`. Their names may appear in the lockfile even though the repository has no ESLint configuration or ESLint lint command. The scanner's transitive TypeScript version is also independent of the template's TypeScript 6 compiler. Keep the direct React Doctor version and lockfile pinned together; inspect changed rules and rerun scans after upgrades.
+React Doctor runs its own analysis engine, which includes oxlint and `eslint-plugin-react-hooks`. Their names may appear in the lockfile even though the repository has no ESLint configuration or ESLint lint command. The scanner's transitive TypeScript version is also independent of the template's TypeScript 7 compiler. Keep the direct React Doctor version and lockfile pinned together; inspect changed rules and rerun scans after upgrades.
 
 ## Scoped exceptions
 

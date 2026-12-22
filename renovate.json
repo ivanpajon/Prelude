@@ -98,7 +98,7 @@
       "groupName": "Biome"
     },
     {
-      "description": "TypeScript stays on 6.0.x; see docs/requirements.md (Version policy).",
+      "description": "TypeScript stays on 7.1.x; see docs/requirements.md (Version policy).",
       "matchPackageNames": ["typescript"],
       "matchUpdateTypes": ["minor", "major"],
       "enabled": false
