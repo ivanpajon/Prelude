@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@orpc/contract": "1.16.1",
-    "arktype": "2.2.9"
+    "@orpc/contract": "1.17.4",
+    "arktype": "2.2.10"
   },
   "devDependencies": {
     "typescript": "6.0.3"
