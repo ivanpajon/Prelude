@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node ../../scripts/dev-web.mjs",
     "build": "node ../../scripts/build-mcp-apps.mjs && next build --turbopack && serwist build",
+    "clear-saved-pages": "node -e \"fs.rmSync('.next/server/route-cache', { recursive: true, force: true })\"",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },
