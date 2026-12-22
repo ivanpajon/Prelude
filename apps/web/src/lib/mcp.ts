@@ -82,7 +82,8 @@ export async function generateMcpCatalog(spec: object): Promise<readonly McpOpen
     compileSchema(tool.inputSchema);
     if (tool.outputSchema !== undefined) compileSchema(tool.outputSchema);
   }
-  // The generator warns and skips individual failures; never publish a partial catalog.
+  // The generator skips operations it cannot build, some without a warning; never publish a
+  // partial catalog.
   if (expected.size > 0) {
     throw new Error(`MCP generation failed for: ${[...expected].join(", ")}.`);
   }

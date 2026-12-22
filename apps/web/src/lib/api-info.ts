@@ -20,4 +20,4 @@ export const scalarScriptUrl =
  * with the command in docs/openapi.md (Scalar renderer and caching).
  */
 export const scalarScriptIntegrity =
-  "sha384-hwB9WroDTpZaI38gr+u9CXA6ksz5gUYgD2GxXazKl/agT1L2GWUiRFWGJYNiFu4Q";
+  "sha384-xe2T/vWpnA8/GyHv6E94/qAF/Ajwj9UzVI2Q5fRon0voFzu5RRIIc+3+XDsFp5zB";
