@@ -123,6 +123,7 @@ export const demo = {
     "packages/i18n/src/messages.ts",
     "playwright.config.ts",
     "playwright.dev.config.ts",
+    "pnpm-workspace.yaml",
     "playwright.stack.config.ts",
     "scripts/dev-web.mjs",
     "scripts/dev-web.test.mjs",

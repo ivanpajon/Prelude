@@ -6,7 +6,7 @@
     "build": {
       "env": ["NEXT_OUTPUT_STANDALONE"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "clear-saved-pages"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
@@ -16,6 +16,7 @@
         "public/sw.js.map"
       ]
     },
+    "clear-saved-pages": { "cache": false },
     "typecheck": { "dependsOn": ["^typecheck"], "outputs": [] }
   }
 }

@@ -6,7 +6,7 @@ afterEach(() => {
   cleanup();
 });
 
-// jsdom has no media-query engine; browser tests cover actual preference changes.
+// No media query matches in unit tests; browser tests cover actual preference changes.
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string): MediaQueryList => ({

@@ -1,6 +1,5 @@
 import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import { implement } from "@orpc/server";
-import { OpenAPIToolGenerator } from "mcp-from-openapi";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { site } from "@/site";
 import {
@@ -183,12 +182,12 @@ describe("generated MCP catalog", () => {
   });
 
   it("fails the entire catalog when the generator skips an eligible operation", async () => {
-    vi.spyOn(console, "warn").mockImplementation(() => {});
-    vi.spyOn(OpenAPIToolGenerator.prototype, "generateTool").mockRejectedValueOnce(
-      new Error("Unsupported schema"),
-    );
+    // No security scheme satisfies this requirement, so the generator makes no tool.
+    const spec = fixtureSpec({
+      "/unsupported": { get: { ...operation("unsupported"), security: [{ missing: [] }] } },
+    });
     await expect(
-      generateMcpCatalog(fixtureSpec({ "/unsupported": { get: operation("unsupported") } })),
+      generateMcpCatalog({ ...spec, components: { securitySchemes: {} } }),
     ).rejects.toThrow("MCP generation failed for: get /unsupported");
   });
 

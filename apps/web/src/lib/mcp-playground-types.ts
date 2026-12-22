@@ -41,8 +41,7 @@ export class McpPlaygroundError extends Error {
 }
 
 export type McpPlaygroundResponse<T> =
-  | ({ ok: true } & T)
-  | { ok: false; error: McpPlaygroundErrorCode };
+  ({ ok: true } & T) | { ok: false; error: McpPlaygroundErrorCode };
 
 export type McpPlaygroundDiscovery = McpPlaygroundResponse<{ tools: McpPlaygroundTool[] }>;
 export type McpPlaygroundExecution = McpPlaygroundResponse<{ result: McpPlaygroundResult }>;

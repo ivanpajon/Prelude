@@ -10,33 +10,18 @@ allowBuilds:
   "@swc/core": true
   esbuild: true
 
-auditConfig:
-  # braces <=3.0.3 has no patched release (GHSA-vfj7-8cjw-p6xm: a stack overflow from deeply
-  # nested brace patterns). Only build and development tools reach it, through micromatch: today
-  # @parcel/watcher (the file watcher in next-intl) and fast-glob (in the shadcn CLI and ts-morph).
-  # These paths can change with lockfile updates; run `pnpm why -r braces` to see them. When no
-  # production dependency reaches it, `pnpm audit --prod` stops reporting it, but `pnpm audit`
-  # still does. The glob patterns these tools use come from this repository, not from requests,
-  # and the production image ships only the Next.js standalone output, which does not include
-  # braces.
-  # Remove this entry when a patched release ships.
-  ignoreGhsas:
-    - GHSA-vfj7-8cjw-p6xm
-
 engineStrict: true
 
-overrides:
-  # Serwist pins zod exactly (9.5.12 pins 4.4.3, 9.5.13 pins 4.6.5), below the GHSA-mrhx-c7xc-m3w5
-  # fix in 4.6.6. Delete these overrides when the Serwist release in use pins zod 4.6.6 or later.
-  "@serwist/build>zod": 4.6.7
-  "@serwist/cli>zod": 4.6.7
-  "@serwist/next>zod": 4.6.7
-  "@serwist/webpack-plugin>zod": 4.6.7
-
 permissions:
-  # Do not link the Inspector's agent skills, so installs under a coding agent do not ask for them.
+  # Do not link the agent skills in packages, so installs under a coding agent do not ask for them.
   "@modelcontextprotocol/inspector":
     skills: false
+  arktype:
+    skills: false
+  # demo:start
+  tsdown:
+    skills: false
+  # demo:end
 
 saveExact: true
 strictPeerDependencies: true

@@ -24,7 +24,7 @@ The included task list connects the stack end to end. **It is public, shared, in
 
 ## Start locally
 
-You need Node.js **26.10.0 or later within 26.x** (`.node-version` names the version the project uses) and pnpm. Node 26 no longer includes Corepack, so install pnpm on its own, for example with `npm install --global pnpm` (see [pnpm installation](https://pnpm.io/installation)). Inside the project, pnpm then downloads and runs the version in `packageManager` in `package.json`.
+You need Node.js **26.12.1 or later within 26.x** (`.node-version` names the version the project uses) and pnpm. Node 26 no longer includes Corepack, so install pnpm on its own, for example with `npm install --global pnpm` (see [pnpm installation](https://pnpm.io/installation)). Inside the project, pnpm then downloads and runs the version in `packageManager` in `package.json`.
 
 `create-next-app` makes the first Git commit with your Git identity. If `user.name` or `user.email` is not set, that commit fails and `create-next-app` quietly deletes the new `.git` folder: Husky then installs no hooks, and the repository commands that need Git, such as `pnpm customize`, fail. Set them first with `git config --global user.name "Your Name"` and `git config --global user.email "you@example.com"`.
 
@@ -127,7 +127,7 @@ Then build on the starter:
 Remove the demo first: its task list is public and lives in memory.
 
 <!-- demo:end -->
-Any host with Node.js 26.10.0 or later within 26.x and pnpm can run the app; the install stops on an older Node.js. From the repository root:
+Any host with Node.js 26.12.1 or later within 26.x and pnpm can run the app; the install stops on an older Node.js. From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile

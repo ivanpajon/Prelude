@@ -12,7 +12,7 @@ The website and the MCP App have different roles:
 
 ## Preview in Inspector
 
-Run `pnpm dev`, open `/playground`, and choose **Open Inspector**. The managed launcher builds the widget before starting Next.js and Inspector. Enable the Inspector's connection to the predefined server for the app, open **Apps**, select **List tasks** (`listTasks`), fill the required `status` argument, and choose **Open App**. Status accepts `all`, `active`, or `completed`; in its JSON editor include the quotes, for example `"all"`.
+Run `pnpm dev`, open `/playground`, and choose **Open Inspector**. The managed launcher builds the widget before starting Next.js and Inspector. Enable the Inspector's connection to the predefined server for the app, open **Apps**, select **List tasks** (`listTasks`), fill the required `status` argument, and choose **Open App**. Status accepts `all`, `active`, or `completed`.
 
 The widget receives the originating tool input and result from the host. It displays that result without immediately fetching it again. Its filters and Refresh action call `listTasks`; creating, editing titles, completing, and deleting tasks call `createTask`, `updateTaskTitle`, `setTaskCompleted`, and `deleteTask`, then refresh the selected filter. Errors and cancellation remain visible for retry. Refresh another open browser page or client to see changes made outside it.
 

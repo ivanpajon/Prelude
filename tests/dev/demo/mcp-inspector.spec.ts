@@ -88,10 +88,8 @@ test("embedded Inspector discovers generated tools and performs real CRUD agains
 
   await tools.getByRole("button", { name: "Close results", exact: true }).click();
   await toolButton("listTasks").click();
-  // The generated enum has no redundant type keyword, so Inspector uses its JSON editor.
-  const status = tools.getByRole("textbox", { name: /^status/ });
-  await status.press("ControlOrMeta+A");
-  await status.pressSequentially('"completed"');
+  await tools.getByRole("textbox", { name: /^status/ }).click();
+  await inspector.getByRole("option", { name: "completed", exact: true }).click();
   await tools.getByRole("button", { name: "Execute Tool", exact: true }).click();
   await expect(tools).toHaveAttribute("data-call-status", "ok");
   await expect(tools).toContainText(title);
