@@ -18,3 +18,6 @@ apps/web/public/sw.js.map
 apps/web/public/swe-worker-*.js
 .DS_Store
 Thumbs.db
+
+# graphify's local knowledge graph: regenerable, not committed (run `/graphify`).
+/graphify-out/

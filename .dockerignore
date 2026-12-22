@@ -19,6 +19,7 @@ renovate.json
 .husky
 .vscode
 .idea
+graphify-out
 # Documentation and host-only tests are not read by any image or container.
 docs
 tests
